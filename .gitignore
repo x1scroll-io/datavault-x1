@@ -1,0 +1,12 @@
+node_modules/
+websters_dictionary.txt
+websters_onchain/
+*.pyc
+__pycache__/
+*.tar.gz
+*.zip
+.env
+deploy_websters.py
+store_websters.py
+store_websters_fast.py
+package-lock.json

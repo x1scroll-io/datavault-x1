@@ -1,0 +1,30 @@
+{
+  "name": "permadata",
+  "version": "0.1.0",
+  "description": "Store anything permanently on X1 blockchain. No IPFS. No Arweave. Pay once, own forever.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist/", "README.md"],
+  "scripts": {
+    "build": "tsc",
+    "test": "jest"
+  },
+  "keywords": ["x1", "blockchain", "storage", "permadata", "on-chain", "xnt", "solana"],
+  "author": "ArnettX1 <x1scroll.io>",
+  "license": "MIT",
+  "homepage": "https://permadata.io",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/x1scroll-io/datavault-x1"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.95.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

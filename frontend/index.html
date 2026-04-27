@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PermaData — Store anything. Forever.</title>
+  <meta name="description" content="Pure on-chain data storage on X1 Network. No IPFS. No Arweave. Pay once, own forever." />
+  <meta name="theme-color" content="#3b82f6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PermaData" />
+  <meta property="og:title" content="PermaData — Store anything. Forever." />
+  <meta property="og:description" content="First pure on-chain data storage. No IPFS. No Arweave. Pay once in XNT, own forever." />
+  <meta property="og:url" content="https://permadata.io" />
+  <link rel="manifest" href="/manifest.json" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #050508;
+      --surface: #0d0d14;
+      --border: #1a1a2e;
+      --blue: #3b82f6;
+      --blue-glow: rgba(59,130,246,0.15);
+      --blue-dim: #1d4ed8;
+      --text: #f1f5f9;
+      --muted: #64748b;
+      --green: #22c55e;
+      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    nav, section, footer { position: relative; z-index: 1; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(5,5,8,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; }
+    .logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-btn {
+      background: var(--blue); color: #fff; border: none; cursor: pointer;
+      padding: 0.5rem 1.2rem; border-radius: 6px; font-size: 0.9rem; font-weight: 600;
+      transition: background 0.2s;
+    }
+    .nav-btn:hover { background: var(--blue-dim); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(5,5,8,0.55) 0%, rgba(5,5,8,0.8) 60%, rgba(5,5,8,0.95) 100%);
+      pointer-events: none; z-index: 0;
+    }
+    .hero > * { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--blue-glow); border: 1px solid rgba(59,130,246,0.3);
+      color: var(--blue); padding: 0.4rem 1rem; border-radius: 100px;
+      font-size: 0.8rem; font-weight: 600; margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge::before { content: '●'; font-size: 0.6rem; color: var(--green); }
+    h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    h1 span { color: var(--blue); }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--muted); max-width: 600px; margin-bottom: 3rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--blue); color: #fff; border: none; cursor: pointer;
+      padding: 0.9rem 2rem; border-radius: 8px; font-size: 1rem; font-weight: 700;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: all 0.2s; box-shadow: 0 0 30px rgba(59,130,246,0.3);
+    }
+    .btn-primary:hover { background: var(--blue-dim); transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+      cursor: pointer; padding: 0.9rem 2rem; border-radius: 8px; font-size: 1rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      width: 100%; max-width: 900px; margin: 4rem auto 0;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface); overflow: hidden;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .stat { padding: 1.5rem; text-align: center; border-right: 1px solid var(--border); }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-size: 2rem; font-weight: 800; color: var(--blue); letter-spacing: -0.02em; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* ── SECTION ── */
+    section { padding: 6rem 2rem; max-width: 1000px; margin: 0 auto; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: var(--blue); font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .section-tag::before { content: '—'; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1rem; }
+    .section-sub { color: var(--muted); font-size: 1.1rem; max-width: 600px; margin-bottom: 3rem; }
+
+    /* ── LIVE DEMO ── */
+    #demo { padding-top: 6rem; }
+    .demo-card {
+      background: rgba(13,13,20,0.92); border: 1px solid var(--border); border-radius: 16px;
+      padding: 3rem; position: relative; overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+    .demo-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    }
+    .compression-visual {
+      display: flex; align-items: center; justify-content: center;
+      gap: 2rem; flex-wrap: wrap; margin: 2rem 0;
+    }
+    .comp-box {
+      text-align: center; padding: 2rem 2.5rem;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+    }
+    .comp-num { font-size: 3rem; font-weight: 900; letter-spacing: -0.03em; }
+    .comp-num.large { color: var(--muted); }
+    .comp-num.small { color: var(--green); }
+    .comp-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+    .comp-arrow {
+      font-size: 2rem; color: var(--blue);
+      display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+    }
+    .comp-arrow span { font-size: 0.7rem; color: var(--muted); }
+    .cost-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3);
+      color: var(--green); padding: 0.5rem 1.2rem; border-radius: 100px;
+      font-size: 1rem; font-weight: 700; margin: 1rem auto; display: block; width: fit-content;
+    }
+    .verify-box {
+      margin-top: 2rem; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+    }
+    .verify-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--border);
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .verify-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .verify-code {
+      padding: 1.25rem; font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.8rem; color: #94a3b8; line-height: 1.8; overflow-x: auto;
+    }
+    .verify-code .cmd { color: var(--blue); }
+    .verify-code .addr { color: #f59e0b; }
+    .copy-btn {
+      margin: 1rem 1.25rem; background: var(--blue-glow); border: 1px solid rgba(59,130,246,0.3);
+      color: var(--blue); padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;
+      font-size: 0.8rem; font-weight: 600; transition: all 0.2s;
+    }
+    .copy-btn:hover { background: var(--blue); color: #fff; }
+
+    /* ── HOW IT WORKS ── */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .step {
+      background: rgba(13,13,20,0.92); border: 1px solid var(--border); border-radius: 12px;
+      padding: 2rem; position: relative; transition: border-color 0.2s;
+      backdrop-filter: blur(8px);
+    }
+    .step:hover { border-color: rgba(59,130,246,0.4); }
+    .step-num {
+      width: 48px; height: 48px; border-radius: 10px;
+      background: var(--blue-glow); border: 1px solid rgba(59,130,246,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1rem;
+    }
+    .step h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .step p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ── CALCULATOR ── */
+    .calc-card {
+      background: rgba(13,13,20,0.92); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem;
+      backdrop-filter: blur(8px);
+    }
+    .calc-presets { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .preset-btn {
+      background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+      padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem;
+      transition: all 0.2s; font-family: var(--font);
+    }
+    .preset-btn.active, .preset-btn:hover { background: var(--blue-glow); border-color: rgba(59,130,246,0.5); color: var(--blue); }
+    .calc-slider { width: 100%; height: 4px; accent-color: var(--blue); margin: 1rem 0; cursor: pointer; }
+    .calc-results { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+    .calc-result {
+      padding: 1.5rem; border-radius: 10px; text-align: center;
+    }
+    .calc-result.datavault { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.2); }
+    .calc-result.aws { background: rgba(239,68,68,0.05); border: 1px solid rgba(239,68,68,0.15); }
+    .calc-result-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.5rem; }
+    .calc-result-price { font-size: 1.8rem; font-weight: 900; letter-spacing: -0.02em; }
+    .datavault .calc-result-price { color: var(--green); }
+    .aws .calc-result-price { color: #ef4444; }
+    .calc-result-sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem; }
+    .savings-badge {
+      text-align: center; margin-top: 1.5rem; padding: 1rem;
+      background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 8px; font-weight: 700; color: var(--blue);
+      font-size: 0.9rem;
+    }
+
+    /* ── STORE SECTION ── */
+    .store-card {
+      background: rgba(13,13,20,0.92); border: 1px solid var(--border); border-radius: 16px;
+      padding: 3rem; text-align: center; position: relative;
+      backdrop-filter: blur(8px);
+    }
+    .coming-soon-badge {
+      position: absolute; top: 1rem; right: 1rem;
+      background: rgba(234,179,8,0.1); border: 1px solid rgba(234,179,8,0.3);
+      color: #eab308; padding: 0.3rem 0.8rem; border-radius: 100px;
+      font-size: 0.75rem; font-weight: 700;
+    }
+    .dropzone {
+      border: 2px dashed var(--border); border-radius: 12px; padding: 3rem 2rem;
+      margin: 2rem 0; color: var(--muted); transition: all 0.2s; cursor: not-allowed;
+      opacity: 0.5;
+    }
+    .dropzone-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .wallet-btn {
+      background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3);
+      color: var(--muted); padding: 0.9rem 2rem; border-radius: 8px; font-size: 1rem;
+      font-weight: 700; cursor: not-allowed; opacity: 0.5;
+    }
+    .wallet-option-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25);
+      color: var(--text); padding: 0.7rem 1.4rem; border-radius: 8px;
+      font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s; font-family: var(--font);
+    }
+    .wallet-option-btn:hover {
+      background: rgba(59,130,246,0.18); border-color: var(--blue);
+      transform: translateY(-1px);
+    }
+    .wallet-option-btn.connected {
+      background: rgba(34,197,94,0.1); border-color: rgba(34,197,94,0.4);
+      color: var(--green);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border); padding: 3rem 2rem;
+      text-align: center; color: var(--muted); font-size: 0.85rem;
+    }
+    footer .tagline {
+      font-size: 1rem; font-style: italic; color: var(--text);
+      max-width: 500px; margin: 0 auto 1.5rem; line-height: 1.5;
+    }
+    footer a { color: var(--blue); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1rem; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .stats-bar { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat:last-child { border-bottom: none; }
+      .compression-visual { gap: 1rem; }
+      .comp-num { font-size: 2rem; }
+      .calc-results { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MATRIX CANVAS -->
+<canvas id="matrix" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.35;"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Perma<span>Data</span></div>
+  <div class="nav-links">
+    <a href="#demo">Live Demo</a>
+    <a href="#yield" style="color:var(--green);font-weight:700;">Earn Yield ✨</a>
+    <a href="#calculator">Cost</a>
+    <a href="https://github.com/x1scroll-io/onchain-compress" target="_blank">GitHub</a>
+  </div>
+  <a href="#store" class="nav-btn">Get Early Access</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Live on X1 Mainnet · Webster's Dictionary stored today</div>
+  <h1>Store anything.<br /><span>Forever.</span></h1>
+  <p class="hero-sub">
+    The first pure on-chain data storage that <strong style="color:var(--green);">pays you back.</strong><br/>
+    No IPFS. No Arweave. No subscriptions. Store permanently. Earn yield forever.
+  </p>
+  <div class="hero-cta">
+    <a href="#demo" class="btn-primary">See it live →</a>
+    <a href="https://github.com/x1scroll-io/onchain-compress" target="_blank" class="btn-secondary">⭐ View on GitHub</a>
+  </div>
+  <div class="stats-bar fade-in">
+    <div class="stat">
+      <div class="stat-num" id="counter-ratio">3,534x</div>
+      <div class="stat-label">Compression ratio achieved</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">$0.000058</div>
+      <div class="stat-label">Cost to store Webster's Dictionary</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Years it stays on-chain</div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE DEMO -->
+<section id="demo" style="max-width:1000px;margin:0 auto;padding:6rem 2rem;">
+  <div class="section-tag">Live proof</div>
+  <h2>Webster's Dictionary.<br />On-chain. Right now.</h2>
+  <p class="section-sub">Not a mockup. Not a demo environment. This data is permanently stored on X1 mainnet and anyone can decode it.</p>
+
+  <div class="demo-card fade-in">
+    <div class="compression-visual">
+      <div class="comp-box">
+        <div class="comp-num large">28.9 <span style="font-size:1.5rem">MB</span></div>
+        <div class="comp-label">Original dictionary</div>
+      </div>
+      <div class="comp-arrow">
+        <div>⚡</div>
+        <span>V2 Codec</span>
+        <span>3,534x</span>
+      </div>
+      <div class="comp-box">
+        <div class="comp-num small">8 <span style="font-size:1.5rem">KB</span></div>
+        <div class="comp-label">On-chain forever</div>
+      </div>
+    </div>
+
+    <div class="cost-pill">✅ Stored permanently for $0.000058 — less than one thousandth of a cent</div>
+
+    <div style="margin-top:2rem;">
+      <div style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem;">📍 On-chain addresses (X1 Mainnet)</div>
+      <div style="font-family:monospace;font-size:0.8rem;color:#94a3b8;background:var(--bg);padding:1rem;border-radius:8px;border:1px solid var(--border);line-height:2;">
+        <div><span style="color:var(--muted);">Store PDA:</span> <span style="color:#f59e0b;">ubHpMNMCP7b6i84dKvdCUSu6Sq6UYes8V9dDRobv4Ju</span></div>
+        <div><span style="color:var(--muted);">Program:</span> <span style="color:var(--blue);">8ksW5j9oudqk2s47QcPjj5s5p7aT5ebrAzVMUYuqXQgt</span></div>
+        <div><span style="color:var(--muted);">Finalize tx:</span> <span style="color:var(--green);">4r4g29aSox2dPpWfUFBZGzGEL6Q4vGmZm9KeVsdzAFJy...</span></div>
+      </div>
+    </div>
+
+    <div class="verify-box" style="margin-top:1.5rem;">
+      <div class="verify-header">
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <div class="verify-dot"></div>
+          Verify it yourself — run this command
+        </div>
+        <span>bash</span>
+      </div>
+      <div class="verify-code">
+<span class="cmd">git clone</span> https://github.com/x1scroll-io/onchain-compress
+<span class="cmd">cd</span> onchain-compress
+<span class="cmd">solana account</span> <span class="addr">ubHpMNMCP7b6i84dKvdCUSu6Sq6UYes8V9dDRobv4Ju</span> \
+  --url https://rpc.mainnet.x1.xyz --output json > websters.json
+<span class="cmd">python3</span> client/codec_v2.py  <span style="color:var(--muted)"># decode → get back Webster's Dictionary</span>
+      </div>
+      <button class="copy-btn" onclick="copyCommand()">Copy command</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="fade-in">
+  <div class="section-tag">Simple</div>
+  <h2>Three steps.<br />That's it.</h2>
+  <p class="section-sub">No technical knowledge required. If you can attach a file to an email, you can use PermaData.</p>
+
+  <div class="steps">
+    <div class="step fade-in">
+      <div class="step-num">🗂️</div>
+      <h3>Pick your file</h3>
+      <p>Any file. Documents, images, code, books, contracts. If it exists as data, we can store it.</p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-num">⚡</div>
+      <h3>We compress it</h3>
+      <p>Our arithmetic coding engine compresses your file up to 3,534x. You pay for the compressed size, not the original.</p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-num">✅</div>
+      <h3>It lives on X1 forever</h3>
+      <p>Your data is written to the X1 blockchain. Permanent. Verifiable. Owned by you. No subscription. No renewal. Forever.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COST CALCULATOR -->
+<section id="calculator" style="max-width:1000px;margin:0 auto;padding:4rem 2rem 6rem;">
+  <div class="section-tag">Pricing</div>
+  <h2>Calculate your cost.</h2>
+  <p class="section-sub">Compare what you'd pay on PermaData vs traditional cloud storage over 10 years.</p>
+
+  <div class="calc-card fade-in">
+    <div style="font-size:0.9rem;color:var(--muted);margin-bottom:1rem;">File size</div>
+    <div class="calc-presets">
+      <button class="preset-btn" onclick="setSize(0.001)">1 KB</button>
+      <button class="preset-btn" onclick="setSize(1)">1 MB</button>
+      <button class="preset-btn active" onclick="setSize(28.9)">Webster's (28.9 MB)</button>
+      <button class="preset-btn" onclick="setSize(100)">100 MB</button>
+      <button class="preset-btn" onclick="setSize(1000)">1 GB</button>
+    </div>
+    <input type="range" class="calc-slider" id="sizeSlider" min="0" max="4" step="0.01" value="1.46" oninput="updateCalc(this.value)" />
+    <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);">
+      <span>1 KB</span><span>1 MB</span><span>28.9 MB</span><span>100 MB</span><span>1 GB</span>
+    </div>
+
+    <div id="file-size-display" style="text-align:center;margin:1.5rem 0;font-size:1.1rem;font-weight:700;color:var(--blue);">
+      28.9 MB selected
+    </div>
+
+    <div class="calc-results">
+      <div class="calc-result datavault">
+        <div class="calc-result-label">PermaData</div>
+        <div class="calc-result-price" id="dv-price">$0.000058</div>
+        <div class="calc-result-sub">One-time · You own it · Forever</div>
+      </div>
+      <div class="calc-result aws">
+        <div class="calc-result-label">AWS S3 (10 years)</div>
+        <div class="calc-result-price" id="aws-price">$8,028</div>
+        <div class="calc-result-sub">$23/mo · You rent it · They can delete it</div>
+      </div>
+    </div>
+    <div class="savings-badge" id="savings-badge">
+      PermaData is 138,413,793x cheaper than AWS S3 over 10 years
+    </div>
+  </div>
+</section>
+
+<!-- YIELD MODE -->
+<section id="yield" style="max-width:1000px;margin:0 auto;padding:4rem 2rem;">
+  <div class="section-tag">Revenue Stream</div>
+  <h2 style="font-size:clamp(2rem,5vw,3.5rem);font-weight:900;letter-spacing:-0.03em;line-height:1.1;margin-bottom:1rem;">
+    Your storage is not<br/><span style="color:var(--green);">an expense.</span><br/>It's a revenue stream.<br/><span style="color:var(--blue);">Forever.</span>
+  </h2>
+  <p class="section-sub">Every byte you store permanently on X1 earns you staking yield. Your deposit doesn't disappear — it works for you while your data lives on-chain forever.</p>
+
+  <!-- THE FLIP -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem;" class="fade-in">
+    <div style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);border-radius:12px;padding:2rem;text-align:center;">
+      <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:#ef4444;margin-bottom:0.75rem;font-weight:700;">❌ Old Model (AWS/Google)</div>
+      <div style="font-size:1.5rem;font-weight:900;color:#ef4444;">$23/month</div>
+      <div style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem;">Forever. You rent. They own.</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem;">Miss a payment → data gone</div>
+    </div>
+    <div style="background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.3);border-radius:12px;padding:2rem;text-align:center;position:relative;">
+      <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--green);color:#000;font-size:0.7rem;font-weight:800;padding:0.25rem 0.75rem;border-radius:100px;">NEW MODEL</div>
+      <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--green);margin-bottom:0.75rem;font-weight:700;">✅ PermaData</div>
+      <div style="font-size:1.5rem;font-weight:900;color:var(--green);">$0.83 once</div>
+      <div style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem;">Then earn forever. You own.</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem;">Data permanent, no renewals</div>
+    </div>
+  </div>
+
+  <!-- YIELD CALCULATOR -->
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2.5rem;margin-bottom:2rem;backdrop-filter:blur(8px);position:relative;overflow:hidden;" class="fade-in">
+    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent);"></div>
+    <div style="font-size:1.1rem;font-weight:700;margin-bottom:1.5rem;">💰 Yield Calculator — How much will you earn?</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;">
+      <div>
+        <label style="font-size:0.8rem;color:var(--muted);display:block;margin-bottom:0.5rem;">Storage size</label>
+        <select id="yield-size" onchange="updateYield()" style="width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:0.6rem;border-radius:8px;font-family:var(--font);font-size:0.9rem;">
+          <option value="0.002">Receipt / Invoice (2KB)</option>
+          <option value="0.5">Photo (500KB)</option>
+          <option value="1">Document (1MB)</option>
+          <option value="28.9" selected>Webster's Dictionary (28.9MB)</option>
+          <option value="100">Archive (100MB)</option>
+          <option value="1000">Enterprise Dataset (1GB)</option>
+          <option value="8000">Movie 1080p (8GB)</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:0.8rem;color:var(--muted);display:block;margin-bottom:0.5rem;">XNT price</label>
+        <select id="yield-price" onchange="updateYield()" style="width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:0.6rem;border-radius:8px;font-family:var(--font);font-size:0.9rem;">
+          <option value="0.40" selected>$0.40 (today)</option>
+          <option value="1">$1 XNT</option>
+          <option value="5">$5 XNT</option>
+          <option value="10">$10 XNT</option>
+          <option value="25">$25 XNT</option>
+          <option value="100">$100 XNT</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem;">
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:1.25rem;text-align:center;">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem;">Deposit (refundable)</div>
+        <div style="font-size:1.4rem;font-weight:900;color:var(--blue);" id="y-deposit">$11,691</div>
+      </div>
+      <div style="background:var(--bg);border:1px solid rgba(34,197,94,0.3);border-radius:10px;padding:1.25rem;text-align:center;">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem;">Your yield/year (70%)</div>
+        <div style="font-size:1.4rem;font-weight:900;color:var(--green);" id="y-annual">$654</div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:1.25rem;text-align:center;">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem;">Break-even</div>
+        <div style="font-size:1.4rem;font-weight:900;color:var(--text);" id="y-breakeven">17.9 yrs</div>
+      </div>
+    </div>
+
+    <!-- YIELD WHAT YOU EARN -->
+    <div style="background:var(--bg);border:1px solid rgba(34,197,94,0.3);border-radius:10px;padding:1.25rem;">
+      <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;font-weight:600;">Your earnings breakdown:</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+        <span style="color:var(--text);">Annual yield to your wallet</span>
+        <strong style="color:var(--green);font-size:1.1rem;" id="y-user-cut"></strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="color:var(--muted);font-size:0.85rem;">Monthly</span>
+        <span style="color:var(--muted);font-size:0.85rem;" id="y-monthly"></span>
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem;padding:1rem;background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.2);border-radius:8px;text-align:center;font-weight:700;color:var(--green);font-size:0.95rem;" id="y-summary">
+      After 17.9 years your storage has paid for itself. Then it pays you.
+    </div>
+  </div>
+
+  <!-- THREE BENEFIT CARDS -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;" class="fade-in">
+    <div style="background:var(--surface);border:1px solid rgba(34,197,94,0.25);border-radius:12px;padding:1.75rem;backdrop-filter:blur(8px);">
+      <div style="font-size:2rem;margin-bottom:0.75rem;">💰</div>
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;">Your deposit earns yield</h3>
+      <p style="color:var(--muted);font-size:0.9rem;">The XNT you deposit to store data is delegated to validators and earns staking rewards. Your storage deposit works for you 24/7.</p>
+    </div>
+    <div style="background:var(--surface);border:1px solid rgba(59,130,246,0.25);border-radius:12px;padding:1.75rem;backdrop-filter:blur(8px);">
+      <div style="font-size:2rem;margin-bottom:0.75rem;">♾️</div>
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;">Storage pays for itself</h3>
+      <p style="color:var(--muted);font-size:0.9rem;">Yield accumulates over time until it covers your entire deposit. After that, you're in pure profit — earning forever on data you own forever.</p>
+    </div>
+    <div style="background:var(--surface);border:1px solid rgba(168,139,250,0.25);border-radius:12px;padding:1.75rem;backdrop-filter:blur(8px);">
+      <div style="font-size:2rem;margin-bottom:0.75rem;">🔓</div>
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;">You own it. Always.</h3>
+      <p style="color:var(--muted);font-size:0.9rem;">No subscription. No renewal. No company between you and your data. Close the account anytime and your deposit returns to your wallet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STORE YOUR FILE -->
+<section id="store" style="max-width:1000px;margin:0 auto;padding:2rem 2rem 6rem;">
+  <div class="section-tag">Get started</div>
+  <h2>Store your file.</h2>
+  <p class="section-sub">Connect your X1 wallet and store anything permanently on-chain.</p>
+
+  <div class="store-card fade-in">
+    <div class="coming-soon-badge">Wallet integration coming soon</div>
+    <div style="margin-bottom:1.5rem;">
+      <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem;text-transform:uppercase;letter-spacing:0.1em;">Connect your wallet</div>
+      <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+        <button class="wallet-option-btn" onclick="connectWallet('backpack')" id="btn-backpack">
+          <span style="font-size:1.2rem;">🎒</span>
+          <span>Backpack</span>
+          <span style="font-size:0.7rem;background:rgba(34,197,94,0.15);color:var(--green);padding:0.15rem 0.4rem;border-radius:4px;margin-left:0.25rem;">X1 ✓</span>
+        </button>
+        <button class="wallet-option-btn" onclick="connectWallet('x1')" id="btn-x1">
+          <span style="font-size:1.2rem;">⚡</span>
+          <span>X1 Wallet</span>
+        </button>
+        <button class="wallet-option-btn" style="opacity:0.4;cursor:not-allowed;" title="Available after Solana deploy">
+          <span style="font-size:1.2rem;">👻</span>
+          <span>Phantom</span>
+          <span style="font-size:0.7rem;background:rgba(100,116,139,0.2);color:var(--muted);padding:0.15rem 0.4rem;border-radius:4px;margin-left:0.25rem;">Solana</span>
+        </button>
+      </div>
+      <div id="wallet-status" style="margin-top:1rem;font-size:0.85rem;color:var(--muted);">No wallet connected</div>
+    </div>
+    <input type="file" id="file-input" style="display:none;" accept="*/*" onchange="handleFileSelect(this)" />
+    <div class="dropzone" id="dropzone" onclick="document.getElementById('file-input').click()" ondragover="event.preventDefault()" ondrop="handleDrop(event)" style="cursor:pointer;opacity:0.5;" id="dropzone">
+      <div class="dropzone-icon">📁</div>
+      <div style="font-weight:700;margin-bottom:0.5rem;" id="dropzone-text">Tap to pick a file</div>
+      <div style="font-size:0.85rem;color:var(--muted);">Photos, documents, anything · Connect wallet first</div>
+      <div id="file-preview" style="margin-top:1rem;display:none;">
+        <div style="font-family:monospace;font-size:0.8rem;color:var(--blue);"></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+      <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.9rem;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.3);padding:0.5rem 1rem;border-radius:8px;">
+        <input type="checkbox" id="encrypt-toggle" checked style="width:16px;height:16px;accent-color:var(--blue);" />
+        <span>🔒 <strong>Encrypted</strong> <span style="color:var(--muted);font-size:0.78rem;">(only you can read it)</span> <span style="background:var(--blue);color:#fff;font-size:0.65rem;font-weight:800;padding:0.1rem 0.35rem;border-radius:4px;margin-left:0.25rem;">DEFAULT</span></span>
+      </label>
+      <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;font-size:0.9rem;border:1px solid var(--border);padding:0.5rem 1rem;border-radius:8px;">
+        <input type="checkbox" id="public-toggle" style="width:16px;height:16px;accent-color:var(--green);" />
+        <span>🌎 Public <span style="color:var(--muted);font-size:0.78rem;">(verifiable by anyone)</span></span>
+      </label>
+    </div>
+    <p style="color:var(--muted);font-size:0.85rem;">
+      On-chain program is live · Wallet integration in final testing<br />
+      Want early access? Star the repo on
+      <a href="https://github.com/x1scroll-io/datavault-x1" target="_blank" style="color:var(--blue);">GitHub</a>
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="tagline">
+    "Storage as a one-time purchase that outlives the company that stored it."
+  </div>
+  <div class="footer-links">
+    <a href="https://github.com/x1scroll-io/onchain-compress" target="_blank">onchain-compress</a>
+    <a href="https://github.com/x1scroll-io/datavault-x1" target="_blank">datavault-x1</a>
+    <a href="https://x1.xyz" target="_blank">X1 Network</a>
+    <a href="https://rpc.mainnet.x1.xyz" target="_blank">X1 RPC</a>
+  </div>
+  <div>Built on X1 Network · Program: <span style="font-family:monospace;font-size:0.8rem;color:var(--muted);">8ksW5j9oudqk2s47QcPjj5s5p7aT5ebrAzVMUYuqXQgt</span></div>
+  <div style="margin-top:0.5rem;color:var(--border);">© 2026 x1scroll.io · ArnettX1</div>
+</footer>
+
+<script>
+  // ── MATRIX RAIN ──
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+
+  const chars = [
+    // Heavy on 0/1 binary feel
+    '0','1','0','1','0','1','0','1','0','1',
+    // X1 brand
+    'X','1','X','1','X','1',
+    // PermaData
+    'P','E','R','M','A','D','A','T','A',
+    // Real tx hash chars from Webster's deploy
+    '8','k','s','W','5','j','9','o','u','b','H','p',
+    'M','N','C','4','r','g','2','9','a','S','J','y',
+    'A','T','R','3','i','2','G','E','L','6','Q','v',
+    // Codec
+    'B','W','T','M','T','F','V','2','V','3',
+    // Symbols
+    '∞','⚡','■','●',
+    // Hex chars
+    'f','c','d','e','b','a',
+  ];
+  const fontSize = 16;
+  let cols, drops, speeds;
+
+  function initMatrix() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    cols = Math.floor(canvas.width / fontSize);
+    drops = Array(cols).fill(1).map(() => Math.random() * -100);
+    speeds = Array(cols).fill(0).map(() => 0.15 + Math.random() * 0.4); // much slower
+  }
+
+  // Special glowing streams that spell the tagline
+  const taglines = ['Powered by X1 Blockchain', 'PermaData', 'Store anything. Forever.', 'PermaData.io'];
+  let taglineIdx = 0;
+  const tagline = taglines[0]; // keep var name for compat — we rotate below
+  const taglineCols = new Set();
+  function pickTaglineCols() {
+    taglineCols.clear();
+    if (cols < tagline.length + 4) return;
+    // Pick a random starting column for the tagline
+    const startCol = Math.floor(Math.random() * (cols - tagline.length - 4)) + 2;
+    for (let i = 0; i < tagline.length; i++) taglineCols.set(startCol + i, tagline[i]);
+  }
+  // Remap taglineCols to use Map
+  const taglineMap = new Map();
+  function pickTaglineMap() {
+    taglineMap.clear();
+    // Pick 2 different phrases and scatter them
+    const picks = [];
+    const shuffled = [...taglines].sort(() => Math.random() - 0.5);
+    picks.push(shuffled[0], shuffled[1]);
+    for (const phrase of picks) {
+      if (cols < phrase.length + 4) continue;
+      const startCol = Math.floor(Math.random() * (cols - phrase.length - 4)) + 2;
+      for (let i = 0; i < phrase.length; i++) {
+        if (!taglineMap.has(startCol + i)) taglineMap.set(startCol + i, phrase[i]);
+      }
+    }
+  }
+  pickTaglineMap();
+  // Re-randomize at random intervals between 5-15 seconds
+  function scheduleTagline() {
+    const delay = 5000 + Math.random() * 10000;
+    setTimeout(() => { pickTaglineMap(); scheduleTagline(); }, delay);
+  }
+  scheduleTagline();
+
+  function drawMatrix() {
+    ctx.fillStyle = 'rgba(5, 5, 8, 0.04)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.font = fontSize + 'px monospace';
+    for (let i = 0; i < drops.length; i++) {
+      const isTaglineCol = taglineMap.has(i);
+      let char;
+      if (isTaglineCol) {
+        char = taglineMap.get(i);
+      } else {
+        char = chars[Math.floor(Math.random() * chars.length)];
+      }
+
+      const intensity = Math.random();
+      if (isTaglineCol) {
+        // MAX GLOW white for tagline — must be unmissable
+        ctx.shadowBlur = 16;
+        ctx.shadowColor = '#ffffff';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold ' + (fontSize + 2) + 'px monospace';
+      } else if (intensity > 0.97) {
+        ctx.font = fontSize + 'px monospace';
+        ctx.shadowBlur = 4;
+        ctx.shadowColor = '#3b82f6';
+        ctx.fillStyle = '#93c5fd'; // bright blue-white
+      } else if (intensity > 0.6) {
+        ctx.shadowBlur = 6;
+        ctx.shadowColor = '#60a5fa';
+        ctx.fillStyle = '#93c5fd'; // bright sky blue — highly visible
+      } else if (intensity > 0.3) {
+        ctx.shadowBlur = 2;
+        ctx.shadowColor = '#3b82f6';
+        ctx.fillStyle = '#60a5fa'; // medium blue — readable
+      } else {
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#3b82f6'; // base blue — not invisible
+      }
+
+      ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+      ctx.shadowBlur = 0;
+      ctx.font = fontSize + 'px monospace'; // reset after tagline bold
+
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = Math.random() * -50;
+        speeds[i] = 0.5 + Math.random() * 1.5;
+      }
+      drops[i] += speeds[i];
+    }
+  }
+
+  initMatrix();
+  setInterval(drawMatrix, 80); // ~12fps — slow cinematic data flow
+  window.addEventListener('resize', initMatrix);
+
+  // ── SCROLL FADE-IN ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── COPY COMMAND ──
+  function copyCommand() {
+    const cmd = `git clone https://github.com/x1scroll-io/onchain-compress
+cd onchain-compress
+solana account ubHpMNMCP7b6i84dKvdCUSu6Sq6UYes8V9dDRobv4Ju --url https://rpc.mainnet.x1.xyz --output json > websters.json
+python3 client/codec_v2.py`;
+    navigator.clipboard.writeText(cmd).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => btn.textContent = 'Copy command', 2000);
+    });
+  }
+
+  // ── COST CALCULATOR ──
+  const COMPRESSION = 3534;
+  const XNT_PRICE = 0.40;
+  const DEV_FEE_PER_BYTE = 0.000080 / (512 * 16); // per byte of compressed data
+  const RENT_PER_BYTE = 0.00000348; // XNT
+  const AWS_PER_GB_MONTH = 0.023;
+
+  function calcCosts(mb) {
+    const bytes = mb * 1024 * 1024;
+    const compressed = bytes / COMPRESSION;
+    const rentXNT = compressed * RENT_PER_BYTE;
+    const feeXNT = 0.000100; // flat fee
+    const totalXNT = rentXNT + feeXNT;
+    const dvUSD = totalXNT * XNT_PRICE;
+
+    const awsMonthly = (mb / 1024) * AWS_PER_GB_MONTH;
+    const awsTotal = awsMonthly * 12 * 10; // 10 years
+
+    return { dvUSD, awsTotal };
+  }
+
+  function formatUSD(n) {
+    if (n < 0.01) return '$' + n.toFixed(6);
+    if (n < 1) return '$' + n.toFixed(4);
+    if (n < 1000) return '$' + n.toFixed(2);
+    return '$' + n.toLocaleString('en-US', {maximumFractionDigits:0});
+  }
+
+  let currentMB = 28.9;
+
+  function updateDisplay() {
+    const { dvUSD, awsTotal } = calcCosts(currentMB);
+    document.getElementById('dv-price').textContent = formatUSD(dvUSD);
+    document.getElementById('aws-price').textContent = formatUSD(awsTotal);
+    const ratio = awsTotal / dvUSD;
+    let ratioText = ratio > 1e9 ? (ratio/1e9).toFixed(0)+'B' : ratio > 1e6 ? (ratio/1e6).toFixed(0)+'M' : ratio > 1000 ? (ratio/1000).toFixed(0)+'K' : ratio.toFixed(0);
+    document.getElementById('savings-badge').textContent = `PermaData is ${ratioText}x cheaper than AWS S3 over 10 years`;
+
+    let label = currentMB >= 1000 ? (currentMB/1024).toFixed(1)+' GB' : currentMB >= 1 ? currentMB.toFixed(1)+' MB' : (currentMB*1024).toFixed(0)+' KB';
+    document.getElementById('file-size-display').textContent = label + ' selected';
+  }
+
+  // Log scale slider: 0=1KB, 1=1MB, 2=28.9MB, 3=100MB, 4=1GB
+  function sliderToMB(v) {
+    const breakpoints = [0.001, 1, 28.9, 100, 1000];
+    const idx = Math.min(Math.floor(v), 3);
+    const frac = v - idx;
+    return breakpoints[idx] + (breakpoints[idx+1] - breakpoints[idx]) * frac;
+  }
+
+  function updateCalc(v) {
+    currentMB = sliderToMB(parseFloat(v));
+    updateDisplay();
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+  }
+
+  function setSize(mb) {
+    currentMB = mb;
+    updateDisplay();
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    // Update slider position
+    const breakpoints = [0.001, 1, 28.9, 100, 1000];
+    let sliderVal = 0;
+    for (let i = 0; i < 4; i++) {
+      if (mb >= breakpoints[i] && mb <= breakpoints[i+1]) {
+        sliderVal = i + (mb - breakpoints[i]) / (breakpoints[i+1] - breakpoints[i]);
+        break;
+      }
+    }
+    document.getElementById('sizeSlider').value = sliderVal;
+  }
+
+  updateDisplay();
+
+  // ── YIELD CALCULATOR ──
+  function updateYield() {
+    const sizeMB = parseFloat(document.getElementById('yield-size').value);
+    const xntPrice = parseFloat(document.getElementById('yield-price').value);
+    const APY = 0.08;
+    const COMPRESSION = 4.0;
+    const RENT_PER_BYTE = 0.00000348;
+
+    const compressedBytes = (sizeMB * 1024 * 1024) / COMPRESSION;
+    const depositXNT = compressedBytes * RENT_PER_BYTE;
+    const depositUSD = depositXNT * xntPrice;
+
+    const annualYieldUSD = depositUSD * APY;
+    const userYieldUSD = annualYieldUSD * 0.70;
+    const treasuryYieldUSD = annualYieldUSD * 0.15;
+    const partnerYieldUSD = annualYieldUSD * 0.05;
+    const burnYieldUSD = annualYieldUSD * 0.10;
+
+    const breakevenYears = userYieldUSD > 0 ? depositUSD / userYieldUSD : 999;
+
+    const fmt = (n) => n < 0.01 ? '$'+n.toFixed(5) : n < 1 ? '$'+n.toFixed(3) : n < 1000 ? '$'+n.toFixed(2) : '$'+n.toLocaleString('en-US', {maximumFractionDigits:0});
+
+    document.getElementById('y-deposit').textContent = fmt(depositUSD);
+    document.getElementById('y-annual').textContent = fmt(userYieldUSD);
+    document.getElementById('y-breakeven').textContent = breakevenYears > 100 ? '100+ yrs' : breakevenYears.toFixed(1)+' yrs';
+    document.getElementById('y-user-cut').textContent = fmt(userYieldUSD)+'/yr';
+    document.getElementById('y-monthly').textContent = fmt(userYieldUSD/12)+'/month';
+
+    const be = breakevenYears > 100 ? 'over 100 years' : breakevenYears.toFixed(1)+' years';
+    document.getElementById('y-summary').textContent =
+      depositUSD < 0.01
+        ? `Your ${fmt(depositUSD)} deposit earns ${fmt(userYieldUSD)}/year. Storage pays for itself in ${be}.`
+        : `After ${be} your storage has paid for itself. Then it pays you ${fmt(userYieldUSD)} every year. Forever.`;
+  }
+  updateYield();
+
+  // ── PWA SERVICE WORKER ──
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+
+  // ── FILE HANDLING ──
+  let selectedFile = null;
+
+  function handleFileSelect(input) {
+    if (input.files && input.files[0]) {
+      selectedFile = input.files[0];
+      showFilePreview(selectedFile);
+    }
+  }
+
+  function handleDrop(e) {
+    e.preventDefault();
+    const file = e.dataTransfer.files[0];
+    if (file) { selectedFile = file; showFilePreview(file); }
+  }
+
+  function showFilePreview(file) {
+    const mb = (file.size / 1024 / 1024).toFixed(2);
+    const kb = (file.size / 1024).toFixed(1);
+    const displaySize = file.size > 1024*1024 ? mb + ' MB' : kb + ' KB';
+
+    // Estimate compressed size (rough 4x for text, 1x for images)
+    const isImage = file.type.startsWith('image/');
+    const ratio = isImage ? 1.05 : 4.0;
+    const compressed = file.size / ratio;
+    const compressedKB = (compressed / 1024).toFixed(1);
+    const rentXNT = (compressed * 0.00000348).toFixed(6);
+    const costUSD = (parseFloat(rentXNT) * 0.40).toFixed(6);
+
+    document.getElementById('dropzone-text').innerHTML =
+      `✅ <strong>${file.name}</strong>`;
+
+    const preview = document.getElementById('file-preview');
+    preview.style.display = 'block';
+    preview.innerHTML = `
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:left;font-size:0.85rem;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
+          <span style="color:var(--muted);">Original size</span>
+          <span style="font-weight:700;">${displaySize}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
+          <span style="color:var(--muted);">Est. compressed</span>
+          <span style="color:var(--blue);font-weight:700;">${compressedKB} KB</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
+          <span style="color:var(--muted);">Est. cost</span>
+          <span style="color:var(--green);font-weight:700;">${rentXNT} XNT (~$${costUSD})</span>
+        </div>
+        <button onclick="storeFile()" style="width:100%;background:var(--blue);color:#fff;border:none;padding:0.8rem;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;">Store permanently on X1 →</button>
+      </div>`;
+  }
+
+  function storeFile() {
+    const statusEl = document.getElementById('wallet-status');
+    if (!statusEl.textContent.includes('Connected')) {
+      statusEl.innerHTML = '<span style="color:#ef4444">⚠️ Connect your wallet first</span>';
+      document.getElementById('store').scrollIntoView({behavior:'smooth'});
+      return;
+    }
+    // Full on-chain write coming with WebAssembly encoder
+    statusEl.innerHTML = '<span style="color:#eab308">⏳ WebAssembly encoder loading... Full write coming soon</span>';
+  }
+
+  // ── WALLET CONNECT ──
+  async function connectWallet(type) {
+    const statusEl = document.getElementById('wallet-status');
+    const btns = document.querySelectorAll('.wallet-option-btn');
+
+    try {
+      let provider = null;
+
+      if (type === 'phantom') {
+        provider = window.phantom?.solana || window.solana;
+        if (!provider?.isPhantom) {
+          window.open('https://phantom.app/', '_blank');
+          statusEl.innerHTML = '<span style="color:#eab308">Phantom not found — <a href="https://phantom.app/" target="_blank" style="color:var(--blue)">install it here</a></span>';
+          return;
+        }
+      } else if (type === 'backpack') {
+        provider = window.backpack?.solana || window.xnft?.solana;
+        if (!provider) {
+          window.open('https://backpack.app/', '_blank');
+          statusEl.innerHTML = '<span style="color:#eab308">Backpack not found — <a href="https://backpack.app/" target="_blank" style="color:var(--blue)">install it here</a></span>';
+          return;
+        }
+      } else if (type === 'x1') {
+        provider = window.x1wallet?.solana || window.solana;
+        if (!provider) {
+          window.open('https://x1.xyz/wallet', '_blank');
+          statusEl.innerHTML = '<span style="color:#eab308">X1 Wallet not found — <a href="https://x1.xyz/wallet" target="_blank" style="color:var(--blue)">install it here</a></span>';
+          return;
+        }
+      }
+
+      statusEl.textContent = 'Connecting...';
+      const resp = await provider.connect();
+      const pubkey = resp.publicKey.toString();
+      const short = pubkey.slice(0,6) + '...' + pubkey.slice(-4);
+
+      btns.forEach(b => b.classList.remove('connected'));
+      event.target.closest('.wallet-option-btn').classList.add('connected');
+      statusEl.innerHTML = `✅ Connected: <span style="font-family:monospace;color:var(--blue)">${short}</span>`;
+
+      // Unlock dropzone
+      const dz = document.getElementById('dropzone');
+      if (dz) { dz.style.opacity = '1'; dz.style.cursor = 'pointer'; }
+
+    } catch (e) {
+      statusEl.textContent = 'Connection cancelled.';
+    }
+  }
+</script>
+</body>
+</html>
