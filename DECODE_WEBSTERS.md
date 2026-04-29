@@ -11,21 +11,12 @@ No IPFS. No Arweave. The actual data, on-chain, forever.
 **Encoder:** Rust BigUint (correct, 6.75 seconds to encode)
 **Decode time:** ~5-10 minutes (Python decoder, large file)
 
-**One-liner (Rust decoder — fast verification):**
+**One-liner:**
 ```bash
-# Clone and build the Rust decoder
-git clone https://github.com/x1scroll-io/onchain-compress
-cd onchain-compress/encoder-rs
-cargo build --release
-./target/release/decode HKeZ7UoNV4C2ZMdchRaN2NocB73AJYyMdtac5r4NrdSS --output websters.txt
+curl -sSf https://raw.githubusercontent.com/x1scroll-io/onchain-compress/main/encoder-rs/install.sh | bash
 ```
 
-**Alternative (Python decoder — full file output):**
-```bash
-git clone https://github.com/x1scroll-io/datavault-x1
-cd datavault-x1
-python3 scripts/decode_websters.py websters_output.txt
-```
+That's it. Installs Rust if needed, builds the decoder, fetches Webster's from X1 mainnet, saves to `~/websters_dictionary.txt`.
 
 ---
 
