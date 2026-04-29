@@ -23,11 +23,11 @@ import * as crypto from "crypto";
 // ── CONFIG ─────────────────────────────────────────────────────
 const RPC = "https://rpc.mainnet.x1.xyz";
 const PROGRAM_ID = new PublicKey("8ksW5j9oudqk2s47QcPjj5s5p7aT5ebrAzVMUYuqXQgt");
-const TREASURY   = new PublicKey("YOUR_TREASURY_WALLET_ADDRESS");
+const TREASURY   = new PublicKey("A1TRS3i2g62Zf6K4vybsW4JLx8wifqSoThyTQqXNaLDK");
 const BURN_ADDR  = new PublicKey("1nc1nerator11111111111111111111111111111111");
 
-const WALLET_PATH = "~/.config/datavault/wallet.json";
-const PAYLOAD_PATH = "./encoded.json";
+const WALLET_PATH = "/root/.openclaw/workspace/memory/A1TRS3i2g62Zf6K4vybsW4JLx8wifqSoThyTQqXNaLDK.json";
+const PAYLOAD_PATH = "/root/.openclaw/workspace/projects/datavault-x1/websters_onchain/websters_encoded.json";
 
 // Fee constants (must match program)
 const DEV_FEE_LAMPORTS    = 100_000n;
@@ -122,7 +122,7 @@ async function main() {
 
   console.log(`\nPayload: ${segments.length} segments, ${originalLength.toLocaleString()} bytes original`);
 
-  const storeId = 1n; // Webster's Dictionary = store #1
+  const storeId = 2n; // Webster's Dictionary v2 (v1 was corrupted Rust encoder)
 
   const [storePDA, storeBump] = getStorePDA(payer.publicKey, storeId);
   console.log(`Store PDA: ${storePDA.toBase58()}`);
@@ -133,9 +133,10 @@ async function main() {
   const initData = Buffer.concat([
     discriminator("initialize_store"),
     encodeU64(storeId),
-    encodeString("Webster's Unabridged Dictionary"),
+    encodeString("Webster's Unabridged Dictionary v2"),
     encodeU8(2),  // codec_version = V2
     encodeU8(2),  // context_order = 2
+    encodeU8(0),  // is_encrypted = false
   ]);
 
   const spaceBuf = Buffer.allocUnsafe(8);

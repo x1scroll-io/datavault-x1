@@ -56,7 +56,7 @@ The program is deliberately dumb — it enforces fees, validates accounts, store
 
 ## Webster's Dictionary — Live on X1
 
-**Store PDA:** `ubHpMNMCP7b6i84dKvdCUSu6Sq6UYes8V9dDRobv4Ju`
+**Store PDA:** `HKeZ7UoNV4C2ZMdchRaN2NocB73AJYyMdtac5r4NrdSS`
 
 **Finalize transaction:** `4r4g29aSox2dPpWfUFBZGzGEL6Q4vGmZm9KeVsdzAFJysSc7Wjage2BvP9mhQQrTzAmxVKsZcLm47E6B1RM6cz8b`
 
@@ -85,7 +85,7 @@ Dz5v2M99e4mFCtdxuNFp...  (batch 18)
 **To decode the dictionary yourself:**
 ```bash
 # 1. Fetch the account data
-solana account ubHpMNMCP7b6i84dKvdCUSu6Sq6UYes8V9dDRobv4Ju --url https://rpc.mainnet.x1.xyz --output json
+solana account HKeZ7UoNV4C2ZMdchRaN2NocB73AJYyMdtac5r4NrdSS --url https://rpc.mainnet.x1.xyz --output json
 
 # 2. Clone the repo
 git clone https://github.com/x1scroll-io/onchain-compress

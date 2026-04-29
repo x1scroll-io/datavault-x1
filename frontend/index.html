@@ -389,7 +389,7 @@
     <div style="margin-top:2rem;">
       <div style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem;">📍 On-chain addresses (X1 Mainnet)</div>
       <div style="font-family:monospace;font-size:0.8rem;color:#94a3b8;background:var(--bg);padding:1rem;border-radius:8px;border:1px solid var(--border);line-height:2;">
-        <div><span style="color:var(--muted);">Store PDA:</span> <span style="color:#f59e0b;">ubHpMNMCP7b6i84dKvdCUSu6Sq6UYes8V9dDRobv4Ju</span></div>
+        <div><span style="color:var(--muted);">Store PDA:</span> <span style="color:#f59e0b;">HKeZ7UoNV4C2ZMdchRaN2NocB73AJYyMdtac5r4NrdSS</span></div>
         <div><span style="color:var(--muted);">Program:</span> <span style="color:var(--blue);">8ksW5j9oudqk2s47QcPjj5s5p7aT5ebrAzVMUYuqXQgt</span></div>
         <div><span style="color:var(--muted);">Finalize tx:</span> <span style="color:var(--green);">4r4g29aSox2dPpWfUFBZGzGEL6Q4vGmZm9KeVsdzAFJy...</span></div>
       </div>
@@ -406,7 +406,7 @@
       <div class="verify-code">
 <span class="cmd">git clone</span> https://github.com/x1scroll-io/onchain-compress
 <span class="cmd">cd</span> onchain-compress
-<span class="cmd">solana account</span> <span class="addr">ubHpMNMCP7b6i84dKvdCUSu6Sq6UYes8V9dDRobv4Ju</span> \
+<span class="cmd">solana account</span> <span class="addr">HKeZ7UoNV4C2ZMdchRaN2NocB73AJYyMdtac5r4NrdSS</span> \
   --url https://rpc.mainnet.x1.xyz --output json > websters.json
 <span class="cmd">python3</span> client/codec_v2.py  <span style="color:var(--muted)"># decode → get back Webster's Dictionary</span>
       </div>
@@ -795,7 +795,7 @@
   function copyCommand() {
     const cmd = `git clone https://github.com/x1scroll-io/onchain-compress
 cd onchain-compress
-solana account ubHpMNMCP7b6i84dKvdCUSu6Sq6UYes8V9dDRobv4Ju --url https://rpc.mainnet.x1.xyz --output json > websters.json
+solana account HKeZ7UoNV4C2ZMdchRaN2NocB73AJYyMdtac5r4NrdSS --url https://rpc.mainnet.x1.xyz --output json > websters.json
 python3 client/codec_v2.py`;
     navigator.clipboard.writeText(cmd).then(() => {
       const btn = document.querySelector('.copy-btn');
