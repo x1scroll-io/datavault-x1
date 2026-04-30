@@ -11,3 +11,19 @@ store_websters.py
 store_websters_fast.py
 package-lock.json
 package.json
+
+# Private keys and wallet files — NEVER commit
+*.json.key
+memory/
+**/A1TRS3i2g62Zf6K4vybsW4JLx8wifqSoThyTQqXNaLDK.json
+**/*_wallet.json
+**/*_keypair.json
+.agent001/
+
+# Personal path references
+scripts/test_encrypt.ts
+
+# Build artifacts
+encoder-rs/target/
+*.bin
+!agent001-cli/install.sh
