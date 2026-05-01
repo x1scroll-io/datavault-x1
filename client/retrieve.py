@@ -126,7 +126,9 @@ def decode_python_stream(segments, length, outfile):
     low, high = Fraction(0), Fraction(1)
     t_start = time.time()
     buf = bytearray()
-    FLUSH_EVERY = 256  # print a chunk every N bytes
+    FIRST_FLUSH  = 10000  # first burst: 10k chars to hook them fast
+    FLUSH_EVERY  = 512    # then stream every 512 bytes
+    first_flushed = False
     f = open(outfile, 'w', encoding='utf-8', errors='replace') if outfile else None
 
     sys.stderr.write('\n')
@@ -143,18 +145,26 @@ def decode_python_stream(segments, length, outfile):
             context.append(sym)
             if len(context) > CONTEXT_ORDER: context.pop(0)
 
-            # Flush chunk to terminal
-            if len(buf) >= FLUSH_EVERY:
+            # First flush: dump 10k chars immediately — hook them before they lose interest
+            # Then keep streaming every 512 bytes
+            should_flush = (
+                (not first_flushed and len(buf) >= FIRST_FLUSH) or
+                (first_flushed and len(buf) >= FLUSH_EVERY)
+            )
+            if should_flush:
                 chunk = buf.decode('utf-8', errors='replace')
+                if not first_flushed:
+                    sys.stderr.write('\n')
+                    sys.stderr.flush()
+                    first_flushed = True
                 sys.stdout.write(chunk)
                 sys.stdout.flush()
                 if f: f.write(chunk)
                 buf.clear()
-
                 if i % 5000 == 0 and i > 0:
                     elapsed = time.time() - t_start
                     eta = (elapsed / i) * (length - i)
-                    sys.stderr.write(f'\r  [{i:,}/{length:,} bytes decoded | {elapsed:.0f}s elapsed | ETA {eta:.0f}s | Ctrl+C to stop]  ')
+                    sys.stderr.write(f'\r  [{i:,}/{length:,} decoded | {elapsed:.0f}s | ETA {eta:.0f}s | Ctrl+C to stop]  ')
                     sys.stderr.flush()
 
     except KeyboardInterrupt:
