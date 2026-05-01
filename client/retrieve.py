@@ -53,9 +53,9 @@ def parse_datastore(raw):
     off = 8 + 32 + 8
     label_len = struct.unpack_from('<I', raw, off)[0]; off += 4 + label_len
     codec_version = raw[off]; off += 1
-    off += 1 + 4
+    off += 5  # skip: version(1) + flags(1) + padding(3)
     original_length = struct.unpack_from('<Q', raw, off)[0]; off += 8
-    off += 8 + 1 + 1 + 4 + 8 + 1 + 1 + 32 + 8 + 8
+    off += 72  # skip remaining metadata fields
     blob_len = struct.unpack_from('<I', raw, off)[0]; off += 4
     blob = raw[off:off+blob_len]
     return codec_version, original_length, blob
