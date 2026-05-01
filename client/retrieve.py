@@ -61,14 +61,19 @@ def parse_datastore(raw):
     return codec_version, original_length, blob
 
 def parse_blob(blob):
-    weights_len = struct.unpack_from('<H', blob, 1)[0]
-    payload = blob[3 + weights_len:]
+    # On-chain format for Webster's V2: Vec<u128> = [u32 count][16 bytes each]
+    # This was written by write_websters.ts using encodeU128Vec()
+    # Format: [4 bytes: segment count LE][16 bytes × N: each u128 as lo(8)+hi(8) LE]
+    seg_count = struct.unpack_from('<I', blob, 0)[0]
     segments = []
-    for i in range(0, len(payload) - 15, 16):
-        lo = int.from_bytes(payload[i:i+8],   'little')
-        hi = int.from_bytes(payload[i+8:i+16], 'little')
+    off = 4
+    for i in range(seg_count):
+        if off + 16 > len(blob): break
+        lo = int.from_bytes(blob[off:off+8],   'little')
+        hi = int.from_bytes(blob[off+8:off+16], 'little')
         segments.append(lo | (hi << 64))
-    use_bwt = weights_len > 0
+        off += 16
+    use_bwt = False  # Webster's V2 was stored without BWT
     return segments, use_bwt
 
 # ── BUILD RUST-COMPATIBLE ENCODED FILE ────────────────────────────────────────
