@@ -9,6 +9,7 @@ Usage:
     python3 retrieve.py <PDA> --out file.txt     # save to file instead of stdout
     python3 retrieve.py <PDA> --preview          # show first 2000 chars only
     python3 retrieve.py <PDA> --pure-python      # fallback: no Rust binary needed
+    python3 retrieve.py <PDA> --stream            # print to terminal live as it decodes (Ctrl+C to stop)
 
 Example:
     python3 retrieve.py HKeZ7UoNV4C2ZMdchRaN2NocB73AJYyMdtac5r4NrdSS
@@ -117,6 +118,65 @@ def segments_to_fraction(segs):
         result += Fraction(s) * mult; mult /= scale
     return result
 
+def decode_python_stream(segments, length, outfile):
+    """Stream mode — print decoded text to terminal as it decodes. Ctrl+C to stop."""
+    value   = segments_to_fraction(segments)
+    model   = AdaptiveModel(CONTEXT_ORDER)
+    context = [0] * CONTEXT_ORDER
+    low, high = Fraction(0), Fraction(1)
+    t_start = time.time()
+    buf = bytearray()
+    FLUSH_EVERY = 256  # print a chunk every N bytes
+    f = open(outfile, 'w', encoding='utf-8', errors='replace') if outfile else None
+
+    sys.stderr.write('\n')
+    try:
+        for i in range(length):
+            width = high - low
+            if width == 0: break
+            norm  = (value - low) / width
+            sym, slo, shi = model.get_symbol(norm, context)
+            high = low + width * shi
+            low  = low + width * slo
+            buf.append(sym)
+            model.update(sym, context)
+            context.append(sym)
+            if len(context) > CONTEXT_ORDER: context.pop(0)
+
+            # Flush chunk to terminal
+            if len(buf) >= FLUSH_EVERY:
+                chunk = buf.decode('utf-8', errors='replace')
+                sys.stdout.write(chunk)
+                sys.stdout.flush()
+                if f: f.write(chunk)
+                buf.clear()
+
+                if i % 5000 == 0 and i > 0:
+                    elapsed = time.time() - t_start
+                    eta = (elapsed / i) * (length - i)
+                    sys.stderr.write(f'\r  [{i:,}/{length:,} bytes decoded | {elapsed:.0f}s elapsed | ETA {eta:.0f}s | Ctrl+C to stop]  ')
+                    sys.stderr.flush()
+
+    except KeyboardInterrupt:
+        # Flush remainder
+        if buf:
+            chunk = buf.decode('utf-8', errors='replace')
+            sys.stdout.write(chunk)
+            if f: f.write(chunk)
+        if f: f.close()
+        sys.stderr.write('\n\n  ⚠️  Stopped by user. Partial output saved.\n')
+        return bytes()
+
+    # Flush remainder
+    if buf:
+        chunk = buf.decode('utf-8', errors='replace')
+        sys.stdout.write(chunk)
+        if f: f.write(chunk)
+    if f: f.close()
+    sys.stderr.write('\n')
+    return bytes()  # already printed, no need to return
+
+
 def decode_python(segments, length, use_bwt):
     value   = segments_to_fraction(segments)
     model   = AdaptiveModel(CONTEXT_ORDER)
@@ -176,6 +236,7 @@ def main():
     outfile     = None
     preview     = False
     pure_python = False
+    stream_mode = False
 
     i = 0
     while i < len(args):
@@ -185,6 +246,8 @@ def main():
             preview = True; i += 1
         elif args[i] == '--pure-python':
             pure_python = True; i += 1
+        elif args[i] == '--stream':
+            stream_mode = True; i += 1
         elif not args[i].startswith('--'):
             pda = args[i]; i += 1
         else:
@@ -222,6 +285,19 @@ def main():
     if preview:
         original_length = min(original_length, 2000)
         print(f"  {c('yellow','→')} Preview mode — first {original_length} bytes\n")
+
+    # Stream mode — print to terminal as it decodes, Ctrl+C to stop
+    if stream_mode:
+        save_path = outfile or 'permadata_decoded.txt'
+        print(f"  {c('yellow','→')} STREAM MODE — dictionary printing to terminal now...")
+        print(f"  {c('dim','  Ctrl+C to stop | Also saving to: ' + save_path)}")
+        print(c('bold', '  ' + '═'*52))
+        print()
+        decode_python_stream(segments, original_length, save_path)
+        print()
+        print(c('bold', '  ' + '═'*52))
+        print(f"  {c('green','✓')} Saved to: {save_path}")
+        return
 
     t1 = time.time()
 
