@@ -501,9 +501,9 @@
     <div style="background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.3);border-radius:12px;padding:2rem;text-align:center;position:relative;">
       <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--green);color:#000;font-size:0.7rem;font-weight:800;padding:0.25rem 0.75rem;border-radius:100px;">NEW MODEL</div>
       <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--green);margin-bottom:0.75rem;font-weight:700;">✅ PermaData</div>
-      <div style="font-size:1.5rem;font-weight:900;color:var(--green);">$0.83 once</div>
-      <div style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem;">Then earn forever. You own.</div>
-      <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem;">Data permanent, no renewals</div>
+      <div style="font-size:1.5rem;font-weight:900;color:var(--green);">$0.03 once</div>
+      <div style="font-size:0.85rem;color:var(--muted);margin-top:0.5rem;">Earn yield. Get rent back. You own forever.</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem;">If XNT 10x → you profit on storage</div>
     </div>
   </div>
 
@@ -528,28 +528,28 @@
       <div>
         <label style="font-size:0.8rem;color:var(--muted);display:block;margin-bottom:0.5rem;">XNT price</label>
         <select id="yield-price" onchange="updateYield()" style="width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:0.6rem;border-radius:8px;font-family:var(--font);font-size:0.9rem;">
-          <option value="0.40" selected>$0.40 (today)</option>
-          <option value="1">$1 XNT</option>
-          <option value="5">$5 XNT</option>
-          <option value="10">$10 XNT</option>
-          <option value="25">$25 XNT</option>
-          <option value="100">$100 XNT</option>
+          <option value="0.95" selected>$0.95 (today)</option>
+          <option value="2">$2 XNT (2x)</option>
+          <option value="5">$5 XNT (5x)</option>
+          <option value="10">$10 XNT (10x)</option>
+          <option value="25">$25 XNT (25x)</option>
+          <option value="100">$100 XNT (100x)</option>
         </select>
       </div>
     </div>
 
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem;">
       <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:1.25rem;text-align:center;">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem;">Deposit (refundable)</div>
-        <div style="font-size:1.4rem;font-weight:900;color:var(--blue);" id="y-deposit">$11,691</div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem;">Total paid (rent + 10% dev fee)</div>
+        <div style="font-size:1.4rem;font-weight:900;color:var(--blue);" id="y-deposit">$0.030</div>
       </div>
       <div style="background:var(--bg);border:1px solid rgba(34,197,94,0.3);border-radius:10px;padding:1.25rem;text-align:center;">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem;">Your yield/year (70%)</div>
-        <div style="font-size:1.4rem;font-weight:900;color:var(--green);" id="y-annual">$654</div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem;">Your yield/year (100% to you)</div>
+        <div style="font-size:1.4rem;font-weight:900;color:var(--green);" id="y-annual">$0.0027</div>
       </div>
-      <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:1.25rem;text-align:center;">
-        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem;">Break-even</div>
-        <div style="font-size:1.4rem;font-weight:900;color:var(--text);" id="y-breakeven">17.9 yrs</div>
+      <div style="background:var(--bg);border:1px solid rgba(251,191,36,0.4);border-radius:10px;padding:1.25rem;text-align:center;">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem;">Dev fee paid back in</div>
+        <div style="font-size:1.4rem;font-weight:900;color:#fbbf24;" id="y-breakeven">11.0 yrs</div>
       </div>
     </div>
 
@@ -806,23 +806,23 @@ python3 client/codec_v2.py`;
 
   // ── COST CALCULATOR ──
   const COMPRESSION = 3534;
-  const XNT_PRICE = 0.40;
-  const DEV_FEE_PER_BYTE = 0.000080 / (512 * 16); // per byte of compressed data
-  const RENT_PER_BYTE = 0.00000348; // XNT
+  const XNT_PRICE = 0.95;       // current XNT price
+  const DEV_FEE_RATE = 0.10;   // 10% dev fee on rent (1% burn, 9% treasury)
+  const RENT_PER_BYTE = 0.00000348; // XNT per byte (X1 rent exemption)
   const AWS_PER_GB_MONTH = 0.023;
 
   function calcCosts(mb) {
     const bytes = mb * 1024 * 1024;
     const compressed = bytes / COMPRESSION;
     const rentXNT = compressed * RENT_PER_BYTE;
-    const feeXNT = 0.000100; // flat fee
-    const totalXNT = rentXNT + feeXNT;
-    const dvUSD = totalXNT * XNT_PRICE;
+    const rentUSD = rentXNT * XNT_PRICE;
+    const devFeeUSD = rentUSD * DEV_FEE_RATE;
+    const dvUSD = rentUSD + devFeeUSD;  // total one-time cost
 
     const awsMonthly = (mb / 1024) * AWS_PER_GB_MONTH;
     const awsTotal = awsMonthly * 12 * 10; // 10 years
 
-    return { dvUSD, awsTotal };
+    return { dvUSD, rentUSD, devFeeUSD, awsTotal };
   }
 
   function formatUSD(n) {
@@ -835,12 +835,12 @@ python3 client/codec_v2.py`;
   let currentMB = 28.9;
 
   function updateDisplay() {
-    const { dvUSD, awsTotal } = calcCosts(currentMB);
+    const { dvUSD, rentUSD, devFeeUSD, awsTotal } = calcCosts(currentMB);
     document.getElementById('dv-price').textContent = formatUSD(dvUSD);
     document.getElementById('aws-price').textContent = formatUSD(awsTotal);
     const ratio = awsTotal / dvUSD;
-    let ratioText = ratio > 1e9 ? (ratio/1e9).toFixed(0)+'B' : ratio > 1e6 ? (ratio/1e6).toFixed(0)+'M' : ratio > 1000 ? (ratio/1000).toFixed(0)+'K' : ratio.toFixed(0);
-    document.getElementById('savings-badge').textContent = `PermaData is ${ratioText}x cheaper than AWS S3 over 10 years`;
+    let ratioText = ratio > 1e9 ? (ratio/1e9).toFixed(0)+'B×' : ratio > 1e6 ? (ratio/1e6).toFixed(0)+'M×' : ratio > 1000 ? (ratio/1000).toFixed(0)+'K×' : ratio.toFixed(0)+'×';
+    document.getElementById('savings-badge').textContent = `PermaData is ${ratioText} cheaper than AWS S3 over 10 years — and you get your rent back`;
 
     let label = currentMB >= 1000 ? (currentMB/1024).toFixed(1)+' GB' : currentMB >= 1 ? currentMB.toFixed(1)+' MB' : (currentMB*1024).toFixed(0)+' KB';
     document.getElementById('file-size-display').textContent = label + ' selected';
@@ -883,35 +883,47 @@ python3 client/codec_v2.py`;
   function updateYield() {
     const sizeMB = parseFloat(document.getElementById('yield-size').value);
     const xntPrice = parseFloat(document.getElementById('yield-price').value);
-    const APY = 0.08;
-    const COMPRESSION = 4.0;
+    const APY = 0.10;            // 10% APY on rent deposit
+    const COMPRESSION = 3534.0;
     const RENT_PER_BYTE = 0.00000348;
+    const DEV_FEE = 0.10;        // 10% dev fee: 1% burn, 9% treasury
 
-    const compressedBytes = (sizeMB * 1024 * 1024) / COMPRESSION;
-    const depositXNT = compressedBytes * RENT_PER_BYTE;
+    const bytes = sizeMB * 1024 * 1024;
+    const compressed = bytes / COMPRESSION;
+    const depositXNT = compressed * RENT_PER_BYTE;  // rent deposit — fully refundable
     const depositUSD = depositXNT * xntPrice;
+    const devFeeUSD  = depositUSD * DEV_FEE;        // one-time, non-refundable
+    const totalPaidUSD = depositUSD + devFeeUSD;
 
+    // Yield goes 100% to the user (platform earns via dev fee, not yield cut)
     const annualYieldUSD = depositUSD * APY;
-    const userYieldUSD = annualYieldUSD * 0.70;
-    const treasuryYieldUSD = annualYieldUSD * 0.15;
-    const partnerYieldUSD = annualYieldUSD * 0.05;
-    const burnYieldUSD = annualYieldUSD * 0.10;
 
-    const breakevenYears = userYieldUSD > 0 ? depositUSD / userYieldUSD : 999;
+    // Break even = recover total paid (deposit + dev fee) from yield
+    // But deposit is refundable — so real break-even is just dev fee / annual yield
+    const breakevenYears = annualYieldUSD > 0 ? devFeeUSD / annualYieldUSD : 999;
 
-    const fmt = (n) => n < 0.01 ? '$'+n.toFixed(5) : n < 1 ? '$'+n.toFixed(3) : n < 1000 ? '$'+n.toFixed(2) : '$'+n.toLocaleString('en-US', {maximumFractionDigits:0});
+    // XNT appreciation upside — what if XNT 10x by close?
+    const xntTodayPrice = 0.95;
+    const depositXNTvalue10x = depositXNT * (xntPrice * 10);
+    const yield10yr = annualYieldUSD * 10;
+    const totalReturn10x = depositXNTvalue10x + yield10yr;
+    const roi10x = totalPaidUSD > 0 ? ((totalReturn10x / totalPaidUSD) - 1) * 100 : 0;
 
-    document.getElementById('y-deposit').textContent = fmt(depositUSD);
-    document.getElementById('y-annual').textContent = fmt(userYieldUSD);
+    const fmt = (n) => n < 0.001 ? '$'+n.toFixed(6) : n < 0.01 ? '$'+n.toFixed(5) : n < 1 ? '$'+n.toFixed(4) : n < 1000 ? '$'+n.toFixed(2) : '$'+n.toLocaleString('en-US', {maximumFractionDigits:0});
+
+    document.getElementById('y-deposit').textContent = fmt(totalPaidUSD);
+    document.getElementById('y-annual').textContent = fmt(annualYieldUSD);
     document.getElementById('y-breakeven').textContent = breakevenYears > 100 ? '100+ yrs' : breakevenYears.toFixed(1)+' yrs';
-    document.getElementById('y-user-cut').textContent = fmt(userYieldUSD)+'/yr';
-    document.getElementById('y-monthly').textContent = fmt(userYieldUSD/12)+'/month';
+    document.getElementById('y-user-cut').textContent = fmt(annualYieldUSD)+'/yr';
+    document.getElementById('y-monthly').textContent = fmt(annualYieldUSD/12)+'/month';
 
     const be = breakevenYears > 100 ? 'over 100 years' : breakevenYears.toFixed(1)+' years';
+    const refundNote = `Rent deposit (${fmt(depositUSD)}) is fully refundable when you close.`;
     document.getElementById('y-summary').textContent =
-      depositUSD < 0.01
-        ? `Your ${fmt(depositUSD)} deposit earns ${fmt(userYieldUSD)}/year. Storage pays for itself in ${be}.`
-        : `After ${be} your storage has paid for itself. Then it pays you ${fmt(userYieldUSD)} every year. Forever.`;
+      `Pay ${fmt(totalPaidUSD)} once. Earn ${fmt(annualYieldUSD)}/yr. ` +
+      `Dev fee paid back in ${be}. ` +
+      `Close anytime → get ${fmt(depositUSD)} back. ` +
+      (xntPrice < 5 ? `If XNT 10x: walk away with ${fmt(totalReturn10x)} on a ${fmt(totalPaidUSD)} investment.` : `Your XNT deposit appreciates with the network.`);
   }
   updateYield();
 
