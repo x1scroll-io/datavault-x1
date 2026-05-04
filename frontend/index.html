@@ -304,6 +304,86 @@
     .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .fade-in.visible { opacity: 1; transform: translateY(0); }
 
+    /* ── LANGUAGE SWITCHER ── */
+    .lang-switcher {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-right: 0.6rem;
+    }
+    .lang-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: all 0.2s;
+      white-space: nowrap;
+      font-family: var(--font);
+    }
+    .lang-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .lang-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      right: 0;
+      background: #0d0d14;
+      border: 1px solid #1a1a2e;
+      border-radius: 10px;
+      padding: 0.4rem;
+      min-width: 210px;
+      max-height: 420px;
+      overflow-y: auto;
+      z-index: 300;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+    }
+    .lang-dropdown.open { display: block; }
+    .lang-dropdown::-webkit-scrollbar { width: 4px; }
+    .lang-dropdown::-webkit-scrollbar-track { background: transparent; }
+    .lang-dropdown::-webkit-scrollbar-thumb { background: #1a1a2e; border-radius: 2px; }
+    .lang-item {
+      display: flex;
+      align-items: center;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: background 0.15s;
+      gap: 0.5rem;
+      color: var(--text);
+      user-select: none;
+    }
+    .lang-item:hover { background: rgba(59,130,246,0.12); color: #3b82f6; }
+    .lang-item.active { color: #3b82f6; }
+    .lang-item .lang-check { margin-left: auto; font-size: 0.75rem; color: #3b82f6; }
+
+    /* ── LANG SWITCHER ── */
+    .lang-switcher { position: relative; }
+    .lang-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem;
+      transition: all 0.2s; font-family: var(--font);
+    }
+    .lang-btn:hover { border-color: var(--blue); color: var(--text); }
+    .lang-dropdown {
+      display: none; position: absolute; top: calc(100% + 8px); right: 0;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      min-width: 200px; max-height: 320px; overflow-y: auto;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4); z-index: 200;
+    }
+    .lang-dropdown.open { display: block; }
+    .lang-option {
+      padding: 0.6rem 1rem; cursor: pointer; font-size: 0.85rem; color: var(--muted);
+      transition: all 0.15s; display: flex; align-items: center; justify-content: space-between;
+    }
+    .lang-option:hover { background: var(--blue-glow); color: var(--text); }
+    .lang-option.active { color: var(--blue); }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 600px) {
       .stats-bar { grid-template-columns: 1fr; }
@@ -330,33 +410,37 @@
     <a href="#calculator">Cost</a>
     <a href="https://github.com/x1scroll-io/onchain-compress" target="_blank">GitHub</a>
   </div>
-  <a href="#store" class="nav-btn">Get Early Access</a>
+  <div class="lang-switcher">
+    <button class="lang-btn" id="lang-btn" onclick="toggleLangMenu(event)" aria-label="Change language">🌐 <span id="lang-label">EN</span> ▾</button>
+    <div class="lang-dropdown" id="lang-dropdown"></div>
+  </div>
+  <a href="#store" class="nav-btn" data-i18n="nav">Get Early Access</a>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-badge">Live on X1 Mainnet · Webster's Dictionary stored today</div>
+  <div class="hero-badge" data-i18n="badge">Live on X1 Mainnet · Webster's Dictionary stored today</div>
   <h1>Store anything.<br /><span>Forever.</span></h1>
-  <p class="hero-sub">
+  <p class="hero-sub" data-i18n="subtitle" data-i18n-html="true">
     The first pure on-chain data storage that <strong style="color:var(--green);">pays you back.</strong><br/>
     No IPFS. No Arweave. No subscriptions. Store permanently. Earn yield forever.
   </p>
   <div class="hero-cta">
-    <a href="#demo" class="btn-primary">See it live →</a>
+    <a href="#demo" class="btn-primary" data-i18n="cta">See it live →</a>
     <a href="https://github.com/x1scroll-io/onchain-compress" target="_blank" class="btn-secondary">⭐ View on GitHub</a>
   </div>
   <div class="stats-bar fade-in">
     <div class="stat">
       <div class="stat-num" id="counter-ratio">3,534x</div>
-      <div class="stat-label">Compression ratio achieved</div>
+      <div class="stat-label" data-i18n="stat1">Compression ratio achieved</div>
     </div>
     <div class="stat">
       <div class="stat-num">$0.000058</div>
-      <div class="stat-label">Cost to store Webster's Dictionary</div>
+      <div class="stat-label" data-i18n="stat2">Cost to store Webster's Dictionary</div>
     </div>
     <div class="stat">
       <div class="stat-num">∞</div>
-      <div class="stat-label">Years it stays on-chain</div>
+      <div class="stat-label" data-i18n="stat3">Years it stays on-chain</div>
     </div>
   </div>
 </section>
@@ -1043,6 +1127,111 @@ python3 client/codec_v2.py`;
       statusEl.textContent = 'Connection cancelled.';
     }
   }
+</script>
+<script>
+const LANGS = [
+  {code:'en', flag:'🇺🇸', name:'English'},
+  {code:'es', flag:'🇪🇸', name:'Español'},
+  {code:'hi', flag:'🇮🇳', name:'हिन्दी'},
+  {code:'pt', flag:'🇧🇷', name:'Português'},
+  {code:'ru', flag:'🇷🇺', name:'Русский'},
+  {code:'de', flag:'🇩🇪', name:'Deutsch'},
+  {code:'fr', flag:'🇫🇷', name:'Français'},
+  {code:'it', flag:'🇮🇹', name:'Italiano'},
+  {code:'pl', flag:'🇵🇱', name:'Polski'},
+  {code:'th', flag:'🇹🇭', name:'ภาษาไทย'},
+  {code:'zht', flag:'🇹🇼', name:'繁體中文'},
+  {code:'vi', flag:'🇻🇳', name:'Tiếng Việt'},
+  {code:'id', flag:'🇮🇩', name:'Bahasa Indonesia'},
+  {code:'tr', flag:'🇹🇷', name:'Türkçe'},
+  {code:'ar', flag:'🇸🇦', name:'العربية', rtl:true},
+  {code:'bn', flag:'🇧🇩', name:'বাংলা'},
+  {code:'ur', flag:'🇵🇰', name:'اردو', rtl:true},
+  {code:'sw', flag:'🇰🇪', name:'Kiswahili'},
+  {code:'nl', flag:'🇳🇱', name:'Nederlands'},
+  {code:'sv', flag:'🇸🇪', name:'Svenska'},
+  {code:'ja', flag:'🇯🇵', name:'日本語'},
+  {code:'ko', flag:'🇰🇷', name:'한국어'},
+  {code:'zh', flag:'🇨🇳', name:'普通话'},
+];
+
+const T = {
+  en:  {badge:'Live on X1 Mainnet · Webster\'s Dictionary stored today', sub:'The first pure on-chain data storage that <strong style="color:var(--green);">pays you back.</strong><br/>No IPFS. No Arweave. No subscriptions. Store permanently. Earn yield forever.', cta:'See it live →', nav:'Get Early Access', s1:'Compression ratio achieved', s2:'Cost to store Webster\'s Dictionary', s3:'Years it stays on-chain'},
+  es:  {badge:'En vivo en X1 Mainnet · Diccionario Webster almacenado hoy', sub:'El primer almacenamiento de datos puramente on-chain que <strong style="color:var(--green);">te paga.</strong><br/>Sin IPFS. Sin Arweave. Sin suscripciones. Almacena permanentemente. Gana yield para siempre.', cta:'Verlo en vivo →', nav:'Acceso Anticipado', s1:'Ratio de compresión logrado', s2:'Costo de almacenar el Diccionario Webster', s3:'Años que permanece on-chain'},
+  hi:  {badge:'X1 Mainnet पर लाइव · Webster शब्दकोश आज संग्रहीत', sub:'पहला शुद्ध ऑन-चेन डेटा स्टोरेज जो <strong style="color:var(--green);">आपको भुगतान करता है।</strong><br/>कोई IPFS नहीं। कोई Arweave नहीं। स्थायी रूप से स्टोर करें। हमेशा के लिए yield कमाएं।', cta:'लाइव देखें →', nav:'अर्ली एक्सेस पाएं', s1:'संपीड़न अनुपात प्राप्त', s2:'Webster शब्दकोश संग्रह की लागत', s3:'वर्ष यह ऑन-चेन रहता है'},
+  pt:  {badge:'Ao vivo na X1 Mainnet · Dicionário Webster armazenado hoje', sub:'O primeiro armazenamento de dados puramente on-chain que <strong style="color:var(--green);">te paga.</strong><br/>Sem IPFS. Sem Arweave. Sem assinaturas. Armazene permanentemente. Ganhe yield para sempre.', cta:'Ver ao vivo →', nav:'Acesso Antecipado', s1:'Taxa de compressão alcançada', s2:'Custo para armazenar o Dicionário Webster', s3:'Anos que permanece on-chain'},
+  ru:  {badge:'Работает на X1 Mainnet · Словарь Уэбстера сохранён сегодня', sub:'Первое чисто on-chain хранилище данных, которое <strong style="color:var(--green);">платит вам.</strong><br/>Без IPFS. Без Arweave. Без подписок. Храните навсегда. Зарабатывайте yield вечно.', cta:'Смотреть живую версию →', nav:'Ранний доступ', s1:'Достигнутый коэффициент сжатия', s2:'Стоимость хранения словаря Уэбстера', s3:'Лет хранится on-chain'},
+  de:  {badge:'Live auf X1 Mainnet · Webster-Wörterbuch heute gespeichert', sub:'Die erste reine On-Chain-Datenspeicherung, die <strong style="color:var(--green);">dich bezahlt.</strong><br/>Kein IPFS. Kein Arweave. Keine Abonnements. Dauerhaft speichern. Für immer Yield verdienen.', cta:'Live ansehen →', nav:'Früher Zugang', s1:'Erreichtes Kompressionsverhältnis', s2:'Kosten für die Speicherung des Webster-Wörterbuchs', s3:'Jahre on-chain gespeichert'},
+  fr:  {badge:'En direct sur X1 Mainnet · Dictionnaire Webster stocké aujourd\'hui', sub:'Le premier stockage de données purement on-chain qui <strong style="color:var(--green);">vous rémunère.</strong><br/>Pas d\'IPFS. Pas d\'Arweave. Pas d\'abonnements. Stockez définitivement. Gagnez du yield pour toujours.', cta:'Voir en direct →', nav:'Accès Anticipé', s1:'Taux de compression atteint', s2:'Coût de stockage du dictionnaire Webster', s3:'Années stocké on-chain'},
+  it:  {badge:'Live su X1 Mainnet · Dizionario Webster archiviato oggi', sub:'Il primo archiviazione di dati puramente on-chain che <strong style="color:var(--green);">ti paga.</strong><br/>Niente IPFS. Niente Arweave. Niente abbonamenti. Archivia permanentemente. Guadagna yield per sempre.', cta:'Vedi live →', nav:'Accesso Anticipato', s1:'Rapporto di compressione raggiunto', s2:'Costo per archiviare il Dizionario Webster', s3:'Anni on-chain'},
+  pl:  {badge:'Na żywo na X1 Mainnet · Słownik Webstera zapisany dziś', sub:'Pierwsze czysto on-chain przechowywanie danych, które <strong style="color:var(--green);">płaci tobie.</strong><br/>Bez IPFS. Bez Arweave. Bez subskrypcji. Przechowuj na zawsze. Zarabiaj yield wiecznie.', cta:'Zobacz na żywo →', nav:'Wczesny Dostęp', s1:'Osiągnięty współczynnik kompresji', s2:'Koszt przechowywania słownika Webstera', s3:'Lata on-chain'},
+  th:  {badge:'สดบน X1 Mainnet · พจนานุกรม Webster เก็บแล้ววันนี้', sub:'พื้นที่เก็บข้อมูล on-chain แรกที่<strong style="color:var(--green);">จ่ายให้คุณ</strong><br/>ไม่มี IPFS ไม่มี Arweave ไม่มีสมาชิก เก็บถาวร รับ yield ตลอดไป', cta:'ดูสด →', nav:'เข้าถึงก่อนใคร', s1:'อัตราการบีบอัดที่ทำได้', s2:'ค่าใช้จ่ายในการเก็บพจนานุกรม Webster', s3:'ปีที่อยู่ on-chain'},
+  zht: {badge:'在 X1 主網上線 · Webster 字典今日儲存', sub:'第一個純粹的 on-chain 資料儲存，<strong style="color:var(--green);">為您賺取收益。</strong><br/>無 IPFS。無 Arweave。無訂閱。永久儲存。永遠賺取收益。', cta:'查看直播 →', nav:'搶先體驗', s1:'已達到的壓縮比', s2:'儲存 Webster 字典的費用', s3:'在鏈上保存的年數'},
+  vi:  {badge:'Trực tiếp trên X1 Mainnet · Từ điển Webster được lưu hôm nay', sub:'Lưu trữ dữ liệu on-chain thuần túy đầu tiên <strong style="color:var(--green);">trả tiền cho bạn.</strong><br/>Không IPFS. Không Arweave. Không đăng ký. Lưu trữ vĩnh viễn. Kiếm yield mãi mãi.', cta:'Xem trực tiếp →', nav:'Truy cập sớm', s1:'Tỷ lệ nén đạt được', s2:'Chi phí lưu trữ Từ điển Webster', s3:'Năm lưu trên chuỗi'},
+  id:  {badge:'Langsung di X1 Mainnet · Kamus Webster disimpan hari ini', sub:'Penyimpanan data on-chain murni pertama yang <strong style="color:var(--green);">membayar Anda.</strong><br/>Tanpa IPFS. Tanpa Arweave. Tanpa langganan. Simpan selamanya. Hasilkan yield selamanya.', cta:'Lihat langsung →', nav:'Akses Awal', s1:'Rasio kompresi yang dicapai', s2:'Biaya menyimpan Kamus Webster', s3:'Tahun bertahan on-chain'},
+  tr:  {badge:'X1 Mainnet\'te Canlı · Webster Sözlüğü bugün depolandı', sub:'<strong style="color:var(--green);">Sizi ödeyen</strong> ilk saf on-chain veri depolama.<br/>IPFS yok. Arweave yok. Abonelik yok. Kalıcı olarak depola. Sonsuza kadar yield kazan.', cta:'Canlı gör →', nav:'Erken Erişim', s1:'Elde edilen sıkıştırma oranı', s2:'Webster Sözlüğünü depolama maliyeti', s3:'Zincirde kalma yılları'},
+  ar:  {badge:'مباشر على X1 Mainnet · قاموس ويبستر مُخزَّن اليوم', sub:'أول تخزين بيانات نقي on-chain <strong style="color:var(--green);">يدفع لك.</strong><br/>لا IPFS. لا Arweave. لا اشتراكات. تخزين دائم. اكسب yield للأبد.', cta:'شاهد مباشرة →', nav:'وصول مبكر', s1:'نسبة الضغط المحققة', s2:'تكلفة تخزين قاموس ويبستر', s3:'سنوات على السلسلة'},
+  bn:  {badge:'X1 Mainnet-এ লাইভ · ওয়েবস্টার অভিধান আজ সংরক্ষিত', sub:'প্রথম বিশুদ্ধ on-chain ডেটা স্টোরেজ যা <strong style="color:var(--green);">আপনাকে পেমেন্ট করে।</strong><br/>কোনো IPFS নেই। কোনো Arweave নেই। কোনো সদস্যপদ নেই। স্থায়ীভাবে সংরক্ষণ করুন। চিরকাল yield উপার্জন করুন।', cta:'লাইভ দেখুন →', nav:'আর্লি অ্যাক্সেস পান', s1:'অর্জিত সংকোচন অনুপাত', s2:'ওয়েবস্টার অভিধান সংরক্ষণের খরচ', s3:'বছর on-chain থাকে'},
+  ur:  {badge:'X1 Mainnet پر لائیو · ویبسٹر لغت آج محفوظ', sub:'پہلا خالص on-chain ڈیٹا اسٹوریج جو <strong style="color:var(--green);">آپ کو ادائیگی کرتا ہے۔</strong><br/>کوئی IPFS نہیں۔ کوئی Arweave نہیں۔ ہمیشہ کے لیے محفوظ کریں۔ ہمیشہ yield کمائیں۔', cta:'لائیو دیکھیں ←', nav:'ابتدائی رسائی', s1:'حاصل کردہ کمپریشن تناسب', s2:'ویبسٹر لغت محفوظ کرنے کی لاگت', s3:'سال on-chain رہتا ہے'},
+  sw:  {badge:'Moja kwa moja kwenye X1 Mainnet · Kamusi ya Webster imehifadhiwa leo', sub:'Uhifadhi wa kwanza wa data safi wa on-chain ambao <strong style="color:var(--green);">unakuwalipa.</strong><br/>Hakuna IPFS. Hakuna Arweave. Hakuna usajili. Hifadhi milele. Pata yield milele.', cta:'Tazama moja kwa moja →', nav:'Ufikiaji wa Mapema', s1:'Uwiano wa ukandamizaji uliofikiwa', s2:'Gharama ya kuhifadhi Kamusi ya Webster', s3:'Miaka kwenye mnyororo'},
+  nl:  {badge:'Live op X1 Mainnet · Webster\'s Woordenboek vandaag opgeslagen', sub:'De eerste pure on-chain gegevensopslag die <strong style="color:var(--green);">u betaalt.</strong><br/>Geen IPFS. Geen Arweave. Geen abonnementen. Sla permanent op. Verdien altijd yield.', cta:'Zie het live →', nav:'Vroege Toegang', s1:'Behaalde compressieverhouding', s2:'Kosten om Webster\'s Woordenboek op te slaan', s3:'Jaar on-chain'},
+  sv:  {badge:'Live på X1 Mainnet · Websters ordbok lagrad idag', sub:'Den första rena on-chain datalagringen som <strong style="color:var(--green);">betalar dig.</strong><br/>Ingen IPFS. Ingen Arweave. Inga prenumerationer. Lagra permanent. Tjäna yield för alltid.', cta:'Se det live →', nav:'Tidig Tillgång', s1:'Uppnått kompressionsförhållande', s2:'Kostnad för att lagra Websters ordbok', s3:'År on-chain'},
+  ja:  {badge:'X1 メインネットで稼働中 · ウェブスター辞書を本日保存', sub:'初の純粋なオンチェーンデータストレージ、<strong style="color:var(--green);">あなたに還元します。</strong><br/>IPFS不要。Arweave不要。サブスクなし。永久保存。永遠にyieldを獲得。', cta:'ライブで見る →', nav:'早期アクセス', s1:'達成した圧縮率', s2:'ウェブスター辞書の保存コスト', s3:'オンチェーン保存年数'},
+  ko:  {badge:'X1 메인넷에서 라이브 · Webster 사전 오늘 저장됨', sub:'수익을 <strong style="color:var(--green);">돌려주는</strong> 최초의 순수 온체인 데이터 스토리지.<br/>IPFS 없음. Arweave 없음. 구독 없음. 영구 저장. 영원히 수익 획득.', cta:'라이브 보기 →', nav:'얼리 액세스', s1:'달성된 압축률', s2:'Webster 사전 저장 비용', s3:'온체인 유지 년수'},
+  zh:  {badge:'在 X1 主网上线 · Webster 词典今日存储', sub:'首个纯粹的 on-chain 数据存储，<strong style="color:var(--green);">为您赚取收益。</strong><br/>无 IPFS。无 Arweave。无订阅。永久存储。永远赚取收益。', cta:'查看直播 →', nav:'抢先体验', s1:'已实现的压缩比', s2:'存储 Webster 词典的费用', s3:'在链上保存的年数'},
+};
+
+function buildLangMenu() {
+  const dd = document.getElementById('lang-dropdown');
+  const cur = localStorage.getItem('perma-lang') || 'en';
+  dd.innerHTML = LANGS.map(l =>
+    `<div class="lang-option${l.code===cur?' active':''}" onclick="setLang('${l.code}')">${l.flag} ${l.name}${l.code===cur?' ✓':''}</div>`
+  ).join('');
+}
+
+function toggleLangMenu(e) {
+  e.stopPropagation();
+  const dd = document.getElementById('lang-dropdown');
+  buildLangMenu();
+  dd.classList.toggle('open');
+}
+
+document.addEventListener('click', () => {
+  document.getElementById('lang-dropdown').classList.remove('open');
+});
+
+function setLang(code) {
+  localStorage.setItem('perma-lang', code);
+  document.getElementById('lang-dropdown').classList.remove('open');
+  applyLang(code);
+}
+
+function applyLang(code) {
+  const t = T[code] || T.en;
+  const lang = LANGS.find(l => l.code === code) || LANGS[0];
+  document.getElementById('lang-label').textContent = code.toUpperCase().slice(0,3);
+  const badge = document.querySelector('[data-i18n="badge"]');
+  const sub   = document.querySelector('[data-i18n="subtitle"]');
+  const cta   = document.querySelector('[data-i18n="cta"]');
+  const nav   = document.querySelector('[data-i18n="nav"]');
+  const s1    = document.querySelector('[data-i18n="stat1"]');
+  const s2    = document.querySelector('[data-i18n="stat2"]');
+  const s3    = document.querySelector('[data-i18n="stat3"]');
+  if (badge) badge.textContent = t.badge;
+  if (sub)   sub.innerHTML = t.sub;
+  if (cta)   cta.textContent = t.cta;
+  if (nav)   nav.textContent = t.nav;
+  if (s1)    s1.textContent = t.s1;
+  if (s2)    s2.textContent = t.s2;
+  if (s3)    s3.textContent = t.s3;
+  // RTL support
+  const rtl = lang.rtl || false;
+  document.documentElement.setAttribute('lang', code);
+  [badge,sub,cta,nav].forEach(el => { if(el) el.setAttribute('dir', rtl ? 'rtl' : 'ltr'); });
+}
+
+// Init on load
+applyLang(localStorage.getItem('perma-lang') || 'en');
 </script>
 </body>
 </html>
